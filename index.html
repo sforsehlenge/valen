@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Rishu ❤️</title>
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* VIDEO BACKGROUND */
+    #bgVideo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* DARK OVERLAY (for readability) */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.45);
+      z-index: -1;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.35);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 420px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin: 15px 0;
+    }
+
+    p {
+      font-size: 1.15rem;
+    }
+
+    .countdown {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      background: rgba(255,255,255,0.15);
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .music-controls {
+      margin-top: 18px;
+    }
+
+    .music-btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 20px;
+      background: white;
+      color: #ff4d6d;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    .music-btn:hover {
+      background: #ffe3ec;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND VIDEO -->
+  <video id="bgVideo" autoplay muted playsinline>
+    <source src="background.mp4" type="video/mp4">
+  </video>
+
+  <!-- OVERLAY -->
+  <div class="overlay"></div>
+
+  <!-- CONTENT -->
+  <div class="card">
+    <h1 id="dayTitle">For Rishu ❤️</h1>
+    <div class="emoji" id="emoji">💖</div>
+    <p id="message">Every day with you feels special, Rishu.</p>
+
+    <div class="countdown" id="countdown">Loading...</div>
+
+    <div class="music-controls">
+      <button class="music-btn" onclick="playMusic()">▶️ Play</button>
+      <button class="music-btn" onclick="pauseMusic()">⏸ Pause</button>
+    </div>
+
+    <div class="footer">— From your baby, who loves you endlessly 💕</div>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    /* ================= VIDEO 40s LOOP ================= */
+    const video = document.getElementById("bgVideo");
+
+    video.addEventListener("timeupdate", () => {
+      if (video.currentTime >= 40) {
+        video.currentTime = 0;
+        video.play();
+      }
+    });
+
+    /* ================= VALENTINE LOGIC ================= */
+    const name = "Rishu";
+
+    const valentineWeek = {
+      7:  { title: `Happy Rose Day ${name} 🌹`, emoji: "🌹", msg: "Like this rose, my love for you blooms every day." },
+      8:  { title: `Happy Propose Day ${name} 💍`, emoji: "💍", msg: "I choose you. Today, tomorrow, always." },
+      9:  { title: `Happy Chocolate Day ${name} 🍫`, emoji: "🍫", msg: "Life is sweeter with you, just like chocolate." },
+      10: { title: `Happy Teddy Day ${name} 🧸`, emoji: "🧸", msg: "Sending you the biggest teddy hug ever." },
+      11: { title: `Happy Promise Day ${name} 🤞`, emoji: "🤞", msg: "I promise to stand by you, no matter what." },
+      12: { title: `Happy Hug Day ${name} 🤗`, emoji: "🤗", msg: "This hug is to remind you how safe you are with me." },
+      13: { title: `Happy Kiss Day ${name} 💋`, emoji: "💋", msg: "A kiss to seal all my love for you." },
+      14: { title: `Happy Valentine’s Day ${name} ❤️`, emoji: "❤️", msg: "You are my today and all my tomorrows." }
+    };
+
+    const today = new Date();
+    const day = today.getDate();
+    const month = today.getMonth(); // Feb = 1
+
+    if (month === 1 && valentineWeek[day]) {
+      dayTitle.innerText = valentineWeek[day].title;
+      emoji.innerText = valentineWeek[day].emoji;
+      message.innerText = valentineWeek[day].msg;
+    }
+
+    /* ================= COUNTDOWN ================= */
+    const countdownEl = document.getElementById("countdown");
+    const valentinesDate = new Date(today.getFullYear(), 1, 14, 0, 0, 0);
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = valentinesDate - now;
+
+      if (diff <= 0) {
+        countdownEl.innerText = "💘 It’s Valentine’s Day, Rishu 💘";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      countdownEl.innerText = `⏳ Valentine’s Day in ${d}d ${h}h ${m}m ${s}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ================= MUSIC ================= */
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.4;
+
+    function playMusic() {
+      music.play();
+    }
+
+    function pauseMusic() {
+      music.pause();
+    }
+  </script>
+
+</body>
+</html>
